@@ -33,7 +33,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="status-group">
-          <span class="pill" id="modeBadge"><span class="dot ok"></span> Mode A: Browser Direct</span>
+          <span class="pill" id="modeBadge"><span class="dot ok"></span> Standalone Web + USB</span>
           <span class="pill" id="hwBadge"><span class="dot err" id="hwDot"></span> <span id="hwText">ESP32 Disconnected</span></span>
           <span class="pill" id="clockPill">--:--:--</span>
         </div>
@@ -260,34 +260,33 @@
         <!-- SETTINGS -->
         <section id="tab-settings" class="section">
           <div class="card">
-            <h3>Operating Mode &amp; System Settings</h3>
+            <h3>System Settings</h3>
             <div class="form-grid">
               <div>
                 <label for="settingMode">Operating Mode</label>
                 <select id="settingMode">
-                  <option value="MODE_A">Mode A — Browser Direct (Web Serial + IndexedDB)</option>
-                  <option value="MODE_B">Mode B — Full Java Integrated (RMI + MySQL + Weka + jSerialComm)</option>
+                  <option value="MODE_A">Standalone Browser Mode (GitHub Pages + Web Serial + IndexedDB — Recommended)</option>
+                  <option value="MODE_B">Advanced: Local Java RMI Backend (127.0.0.1:8080)</option>
                 </select>
-              </div>
-              <div>
-                <label for="settingApiUrl">Local Java API URL (Mode B)</label>
-                <input id="settingApiUrl" value="http://127.0.0.1:8080" />
-              </div>
-              <div>
-                <label for="settingApiToken">Java API Auth Token (Mode B)</label>
-                <input id="settingApiToken" placeholder="Copied from MedAlertServer console" />
               </div>
               <div>
                 <label for="settingGraceMin">Missed Grace Period (Minutes)</label>
                 <input id="settingGraceMin" type="number" min="1" max="120" value="15" />
+              </div>
+              <div>
+                <label for="settingApiUrl">Local Java API URL (Optional Mode B)</label>
+                <input id="settingApiUrl" value="http://127.0.0.1:8080" />
+              </div>
+              <div>
+                <label for="settingApiToken">Java API Token (Optional Mode B)</label>
+                <input id="settingApiToken" placeholder="Auto-filled on 127.0.0.1:8080" />
               </div>
             </div>
             <div class="btn-row" style="margin-top:14px;">
               <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
             </div>
             <div class="disclaimer" style="margin-top:14px;">
-              Switching Modes: Always click <strong>Disconnect</strong> in the current mode before connecting the ESP32 COM port in the other mode.
-              If your browser blocks HTTPS GitHub Pages from calling <code>http://127.0.0.1:8080</code>, open <code>http://127.0.0.1:8080/</code> directly as the local fallback.
+              <strong>100% GitHub Pages Ready:</strong> In Standalone Browser Mode, all schedules, history, Edge AI risk analysis, and ESP32 USB Serial control run directly in your browser with zero SQL or server setup.
             </div>
           </div>
         </section>
