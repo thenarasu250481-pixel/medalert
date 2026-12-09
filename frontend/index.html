@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAlert — Edge AI Smart Medication Reminder &amp; Monitoring</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">MedAlert <span class="brand-badge">Edge AI</span></div>
+        <p class="muted" style="margin-top:4px;">Java RMI &amp; ESP32 USB</p>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="medicines">Medicines &amp; Schedule</button>
+        <button class="nav-btn" data-tab="hardware">ESP32 Hardware &amp; Serial</button>
+        <button class="nav-btn" data-tab="analytics">Edge AI &amp; Analytics</button>
+        <button class="nav-btn" data-tab="history">History &amp; Export</button>
+        <button class="nav-btn" data-tab="profile">Patient Profile</button>
+        <button class="nav-btn" data-tab="assembly">Hardware Assembly Guide</button>
+        <button class="nav-btn" data-tab="settings">Settings &amp; Modes</button>
+      </nav>
+
+      <div class="disclaimer">
+        Educational prototype only. Not a certified medical device. Self-reported intake is not physical pill verification.
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="status-group">
+          <span class="pill" id="modeBadge"><span class="dot ok"></span> Mode A: Browser Direct</span>
+          <span class="pill" id="hwBadge"><span class="dot err" id="hwDot"></span> <span id="hwText">ESP32 Disconnected</span></span>
+          <span class="pill" id="clockPill">--:--:--</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnConnectTop">Connect ESP32</button>
+          <button class="btn" id="btnTestTop">Test LED</button>
+          <button class="btn" id="btnThemeToggle">Light Theme</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="activeAlertBanner" class="alert-banner" style="display:none;">
+          <div>
+            <strong id="alertTitle">Medication Due Now!</strong>
+            <div class="muted" id="alertSubtitle">Waiting for confirmation...</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-success" id="btnConfirmTakenBanner">Confirm Taken</button>
+            <button class="btn btn-danger" id="btnStopAlertBanner">Stop ESP32 Alert</button>
+          </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="section active">
+          <div class="grid-4">
+            <div class="card">
+              <h3>Active Medicines</h3>
+              <div class="kpi-val" id="kpiMeds">0</div>
+              <p class="muted">Scheduled daily prescriptions</p>
+            </div>
+            <div class="card">
+              <h3>Upcoming Reminders</h3>
+              <div class="kpi-val" id="kpiUpcoming">0</div>
+              <p class="muted" id="kpiNextLabel">Next: --</p>
+            </div>
+            <div class="card">
+              <h3>Adherence Rate</h3>
+              <div class="kpi-val" id="kpiAdherence">--%</div>
+              <p class="muted">Self-reported confirmations</p>
+            </div>
+            <div class="card">
+              <h3>Edge AI Risk</h3>
+              <div class="kpi-val" id="kpiRisk">--</div>
+              <p class="muted" id="kpiRiskNote">Local inference</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Upcoming Reminders Queue (Earliest First)</h3>
+              <table>
+                <thead>
+                  <tr><th>Medicine</th><th>Scheduled</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="upcomingTableBody"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>Quick Hardware &amp; Alert Controls</h3>
+              <p class="muted" style="margin-bottom:12px;">
+                Only one mode (Browser Web Serial OR Java jSerialComm) may own the ESP32 COM port at a time.
+              </p>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button class="btn btn-primary" id="btnSendPing">Send PING</button>
+                <button class="btn btn-warning" id="btnSendAlert">Trigger ALERT</button>
+                <button class="btn btn-danger" id="btnSendStop">Send STOP</button>
+                <button class="btn" id="btnSendStatus">Query STATUS</button>
+                <button class="btn" id="btnPlayChime">Test Browser Sound</button>
+              </div>
+              <div class="disclaimer">
+                Note: Laptop &amp; scheduler must remain awake for real-time reminders. Browser-only timers may pause if the tab sleeps.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEDICINES -->
+        <section id="tab-medicines" class="section">
+          <div class="card">
+            <h3 id="medFormTitle">Add / Edit Medicine</h3>
+            <form id="medicineForm" class="form-grid">
+              <input type="hidden" id="medIdInput" />
+              <div>
+                <label for="medNameInput">Medicine Name</label>
+                <input id="medNameInput" required placeholder="e.g., Metformin 500mg" />
+              </div>
+              <div>
+                <label for="medDosageInput">Dosage</label>
+                <input id="medDosageInput" required placeholder="e.g., 1 tablet" />
+              </div>
+              <div>
+                <label for="medTimeInput">Scheduled Time</label>
+                <input id="medTimeInput" type="time" required />
+              </div>
+              <div>
+                <label for="medFreqInput">Frequency</label>
+                <select id="medFreqInput">
+                  <option value="DAILY">DAILY</option>
+                  <option value="TWICE_DAILY">TWICE_DAILY</option>
+                  <option value="WEEKLY">WEEKLY</option>
+                </select>
+              </div>
+              <div>
+                <label for="medNotesInput">Instructions</label>
+                <input id="medNotesInput" placeholder="After breakfast" />
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:8px;">
+                <button type="submit" class="btn btn-primary">Save Medicine</button>
+                <button type="button" class="btn" id="btnResetMedForm">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Scheduled Medicines</h3>
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Dosage</th><th>Time</th><th>Frequency</th><th>Instructions</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="medicinesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- HARDWARE & SERIAL -->
+        <section id="tab-hardware" class="section">
+          <div class="card">
+            <h3>USB Serial Connection (115200 Baud)</h3>
+            <p class="muted" style="margin-bottom:12px;">
+              Mode A uses Web Serial API (Chrome/Edge over HTTPS or localhost). Mode B delegates to Java RMI + jSerialComm.
+            </p>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button class="btn btn-primary" id="btnHwConnect">Connect ESP32</button>
+              <button class="btn btn-danger" id="btnHwDisconnect">Disconnect</button>
+              <button class="btn" id="btnHwTest">TEST</button>
+              <button class="btn" id="btnHwReset">RESET_ALERT</button>
+            </div>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <input id="customSerialCmd" placeholder="Send command: PING, ALERT, STOP, STATUS, TEST, RESET_ALERT" style="max-width:420px;" />
+              <button class="btn btn-primary" id="btnSendCustomCmd">Send</button>
+            </div>
+            <div class="serial-log" id="serialLogBox"></div>
+          </div>
+        </section>
+
+        <!-- EDGE AI & ANALYTICS -->
+        <section id="tab-analytics" class="section">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Edge AI Missed-Reminder Risk Insights</h3>
+              <p class="muted" id="aiSummaryText" style="margin-bottom:12px;">Analyzing local history...</p>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button class="btn btn-primary" id="btnRetrainAi">Retrain Local Model</button>
+                <button class="btn btn-warning" id="btnApplyAiExtra" style="display:none;">Add +10 min Extra Reminder</button>
+              </div>
+              <div class="disclaimer" id="aiDisclaimer">
+                Educational local model only. Never alters prescribed dosage or schedule. Synthetic bootstrap data is not clinically validated.
+              </div>
+            </div>
+            <div class="card">
+              <h3>Adherence Breakdown (Taken vs Missed)</h3>
+              <canvas id="adherenceChart" width="420" height="220"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- HISTORY & EXPORT -->
+        <section id="tab-history" class="section">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <h3>Medication Intake History</h3>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnExportCsv">Export CSV</button>
+                <button class="btn" id="btnExportJson">Export JSON</button>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Medicine</th><th>Trigger Time</th><th>Hardware Ack</th><th>Status (Self-Reported)</th><th>Delay (s)</th></tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PATIENT PROFILE -->
+        <section id="tab-profile" class="section">
+          <div class="card">
+            <h3>Patient Profile</h3>
+            <form id="profileForm" class="form-grid">
+              <div>
+                <label for="profName">Full Name</label>
+                <input id="profName" value="Arjun Mehta (Demo)" />
+              </div>
+              <div>
+                <label for="profAge">Age</label>
+                <input id="profAge" type="number" value="58" />
+              </div>
+              <div>
+                <label for="profNotes">Care Notes</label>
+                <input id="profNotes" value="Educational demo profile" />
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- HARDWARE ASSEMBLY GUIDE -->
+        <section id="tab-assembly" class="section">
+          <div class="card">
+            <h3>Hardware Assembly &amp; Safety Guide</h3>
+            <ul style="margin-left:18px;margin-bottom:14px;">
+              <li>Seat the <strong>AI Thinker ESP32-CAM</strong> onto the <strong>ESP32-CAM-MB</strong> programmer (5V/GND/U0T/U0R aligned).</li>
+              <li>Onboard <strong>GPIO 33 Red LED</strong> (Active LOW) is used for visual alerts. <strong>GPIO 4 Flash LED</strong> is disabled to prevent brownout.</li>
+              <li><strong>External LED:</strong> Do NOT connect without a 220&Omega;&ndash;330&Omega; current-limiting resistor.</li>
+              <li><strong>Unknown Buzzer:</strong> Kept optional/unconnected; MedAlert plays browser Web Audio chime alerts safely.</li>
+            </ul>
+            <p class="muted">Full SVG &amp; PNG diagrams are stored in <code>hardware/</code> in the repository.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="section">
+          <div class="card">
+            <h3>Operating Mode &amp; System Settings</h3>
+            <div class="form-grid">
+              <div>
+                <label for="settingMode">Operating Mode</label>
+                <select id="settingMode">
+                  <option value="MODE_A">Mode A — Browser Direct (Web Serial + IndexedDB)</option>
+                  <option value="MODE_B">Mode B — Full Java Integrated (RMI + MySQL + Weka + jSerialComm)</option>
+                </select>
+              </div>
+              <div>
+                <label for="settingApiUrl">Local Java API URL (Mode B)</label>
+                <input id="settingApiUrl" value="http://127.0.0.1:8080" />
+              </div>
+              <div>
+                <label for="settingApiToken">Java API Auth Token (Mode B)</label>
+                <input id="settingApiToken" placeholder="Copied from MedAlertServer console" />
+              </div>
+              <div>
+                <label for="settingGraceMin">Missed Grace Period (Minutes)</label>
+                <input id="settingGraceMin" type="number" min="1" max="120" value="15" />
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:14px;">
+              <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
+            </div>
+            <div class="disclaimer" style="margin-top:14px;">
+              Switching Modes: Always click <strong>Disconnect</strong> in the current mode before connecting the ESP32 COM port in the other mode.
+              If your browser blocks HTTPS GitHub Pages from calling <code>http://127.0.0.1:8080</code>, open <code>http://127.0.0.1:8080/</code> directly as the local fallback.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

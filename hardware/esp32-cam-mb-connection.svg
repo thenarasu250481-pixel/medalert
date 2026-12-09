@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="540" fill="#0f172a"/>
+  <text x="480" y="38" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">ESP32-CAM + ESP32-CAM-MB USB Programmer Connection</text>
+  <text x="480" y="62" text-anchor="middle" fill="#94a3b8" font-size="13">Safe USB-to-UART Setup (No External Wires Required for Core Operation)</text>
+
+  <!-- Windows Laptop -->
+  <rect x="40" y="150" width="200" height="220" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="140" y="185" text-anchor="middle" fill="#38bdf8" font-size="16" font-weight="700">Windows Laptop</text>
+  <rect x="65" y="205" width="150" height="85" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="140" y="235" text-anchor="middle" fill="#e2e8f0" font-size="12">MedAlert Web / Java RMI</text>
+  <text x="140" y="255" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="600">USB Serial @ 115200 baud</text>
+  <text x="140" y="275" text-anchor="middle" fill="#94a3b8" font-size="11">CH340 COM Port (Auto-Detected)</text>
+  <rect x="195" y="315" width="45" height="28" rx="4" fill="#334155" stroke="#94a3b8"/>
+  <text x="217" y="333" text-anchor="middle" fill="#f8fafc" font-size="10">USB-A</text>
+
+  <!-- USB Cable -->
+  <path d="M 240 329 L 340 329" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <text x="290" y="315" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="600">Micro-USB Cable</text>
+  <text x="290" y="352" text-anchor="middle" fill="#94a3b8" font-size="11">(Data + 5V Power)</text>
+
+  <!-- ESP32-CAM-MB Programmer -->
+  <rect x="340" y="120" width="260" height="300" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="470" y="150" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="700">ESP32-CAM-MB Board</text>
+  <text x="470" y="170" text-anchor="middle" fill="#cbd5e1" font-size="12">Bottom Programmer Shield</text>
+
+  <!-- Micro USB Port -->
+  <rect x="330" y="313" width="28" height="32" rx="4" fill="#475569" stroke="#cbd5e1"/>
+  <text x="380" y="333" fill="#e2e8f0" font-size="11">Micro-USB</text>
+
+  <!-- CH340G Chip -->
+  <rect x="415" y="210" width="110" height="60" rx="6" fill="#0f172a" stroke="#64748b"/>
+  <text x="470" y="236" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">CH340G</text>
+  <text x="470" y="255" text-anchor="middle" fill="#94a3b8" font-size="11">USB-UART Bridge</text>
+
+  <!-- Buttons on MB -->
+  <circle cx="400" cy="365" r="14" fill="#334155" stroke="#ef4444" stroke-width="2"/>
+  <text x="400" y="395" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600">RST Button</text>
+  <circle cx="540" cy="365" r="14" fill="#334155" stroke="#22c55e" stroke-width="2"/>
+  <text x="540" y="395" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">IO0 (BOOT)</text>
+
+  <!-- Stacked Connection Arrows -->
+  <line x1="600" y1="185" x2="670" y2="185" stroke="#ef4444" stroke-width="3"/>
+  <text x="635" y="178" text-anchor="middle" fill="#fca5a5" font-size="11">5V</text>
+  <line x1="600" y1="220" x2="670" y2="220" stroke="#94a3b8" stroke-width="3"/>
+  <text x="635" y="213" text-anchor="middle" fill="#cbd5e1" font-size="11">GND</text>
+  <line x1="600" y1="255" x2="670" y2="255" stroke="#38bdf8" stroke-width="3"/>
+  <text x="635" y="248" text-anchor="middle" fill="#7dd3fc" font-size="11">U0TXD</text>
+  <line x1="600" y1="290" x2="670" y2="290" stroke="#a855f7" stroke-width="3"/>
+  <text x="635" y="283" text-anchor="middle" fill="#d8b4fe" font-size="11">U0RXD</text>
+  <line x1="600" y1="325" x2="670" y2="325" stroke="#22c55e" stroke-width="3"/>
+  <text x="635" y="318" text-anchor="middle" fill="#86efac" font-size="11">IO0/RST</text>
+
+  <!-- AI Thinker ESP32-CAM -->
+  <rect x="670" y="120" width="250" height="300" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="795" y="150" text-anchor="middle" fill="#22c55e" font-size="16" font-weight="700">AI Thinker ESP32-CAM</text>
+  <text x="795" y="170" text-anchor="middle" fill="#cbd5e1" font-size="12">Seated Directly onto MB Header</text>
+
+  <!-- ESP-32S Shield -->
+  <rect x="720" y="190" width="150" height="90" rx="6" fill="#334155" stroke="#94a3b8"/>
+  <text x="795" y="232" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">ESP32-S Module</text>
+  <text x="795" y="252" text-anchor="middle" fill="#94a3b8" font-size="11">Wi-Fi &amp; Camera Disabled</text>
+
+  <!-- Onboard GPIO 33 LED -->
+  <circle cx="745" cy="325" r="10" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+  <text x="765" y="323" fill="#fca5a5" font-size="12" font-weight="700">GPIO 33 Red LED</text>
+  <text x="765" y="339" fill="#94a3b8" font-size="11">Active LOW (Safe, Low Power)</text>
+
+  <!-- GPIO 4 Flash Disabled -->
+  <rect x="720" y="360" width="160" height="40" rx="6" fill="#450a0a" stroke="#ef4444"/>
+  <text x="800" y="378" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">GPIO 4 Flash LED: OFF</text>
+  <text x="800" y="393" text-anchor="middle" fill="#fecaca" font-size="10">Disabled to prevent brownout</text>
+
+  <!-- Footer Note -->
+  <rect x="40" y="450" width="880" height="65" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="60" y="476" fill="#38bdf8" font-size="13" font-weight="700">Important Alignment Check:</text>
+  <text x="60" y="497" fill="#e2e8f0" font-size="12">Align the ESP32-CAM 5V/GND/U0T/U0R pins with the matching labels on the ESP32-CAM-MB socket (Micro-USB faces away from the camera lens).</text>
+</svg>

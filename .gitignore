@@ -1,0 +1,19 @@
+# Credentials & local configs (NEVER commit)
+database/db.properties
+*.env
+
+# Java build outputs
+java-backend/out/
+*.class
+*.log
+
+# Edge AI generated runtime artifacts (keep structure, ignore temp)
+edge-ai/*.arff
+edge-ai/*.model
+
+# IDE & OS files
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db

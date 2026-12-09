@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="540" fill="#0f172a"/>
+  <text x="480" y="36" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">MedAlert Electrical Circuit Schematic (With External LED &amp; Buzzer)</text>
+  <text x="480" y="58" text-anchor="middle" fill="#94a3b8" font-size="13">USB-Powered ESP32-CAM + GPIO 33 Onboard LED + GPIO 14 External LED (220Ω–330Ω) + GPIO 13 Buzzer</text>
+
+  <!-- USB 5V & UART Block -->
+  <rect x="40" y="120" width="210" height="240" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="145" y="150" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">USB + CH340G (MB)</text>
+  <text x="235" y="195" text-anchor="end" fill="#fca5a5" font-size="12">VBUS (+5V)</text>
+  <text x="235" y="235" text-anchor="end" fill="#cbd5e1" font-size="12">GND (0V)</text>
+  <text x="235" y="275" text-anchor="end" fill="#7dd3fc" font-size="12">TXD</text>
+  <text x="235" y="315" text-anchor="end" fill="#d8b4fe" font-size="12">RXD</text>
+
+  <line x1="250" y1="191" x2="340" y2="191" stroke="#ef4444" stroke-width="2.5"/>
+  <line x1="250" y1="231" x2="340" y2="231" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="250" y1="271" x2="340" y2="271" stroke="#38bdf8" stroke-width="2.5"/>
+  <line x1="250" y1="311" x2="340" y2="311" stroke="#a855f7" stroke-width="2.5"/>
+
+  <!-- ESP32-CAM IC -->
+  <rect x="340" y="120" width="240" height="290" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="460" y="150" text-anchor="middle" fill="#22c55e" font-size="15" font-weight="700">ESP32-CAM</text>
+  <text x="355" y="195" fill="#fca5a5" font-size="12">5V (AMS1117 → 3.3V)</text>
+  <text x="355" y="235" fill="#cbd5e1" font-size="12">GND</text>
+  <text x="355" y="275" fill="#7dd3fc" font-size="12">U0RXD (GPIO 3)</text>
+  <text x="355" y="315" fill="#d8b4fe" font-size="12">U0TXD (GPIO 1)</text>
+  <text x="565" y="195" text-anchor="end" fill="#fca5a5" font-size="12">GPIO 33</text>
+  <text x="565" y="280" text-anchor="end" fill="#86efac" font-size="12">GPIO 14</text>
+  <text x="565" y="360" text-anchor="end" fill="#7dd3fc" font-size="12">GPIO 13</text>
+
+  <!-- Active-LOW GPIO 33 Circuit -->
+  <line x1="580" y1="191" x2="650" y2="191" stroke="#ef4444" stroke-width="2.5"/>
+  <rect x="650" y="179" width="55" height="24" rx="4" fill="#334155" stroke="#94a3b8"/>
+  <text x="677" y="195" text-anchor="middle" fill="#f8fafc" font-size="11">1 kΩ</text>
+  <line x1="705" y1="191" x2="745" y2="191" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="745,179 745,203 768,191" fill="#ef4444"/>
+  <line x1="768" y1="179" x2="768" y2="203" stroke="#fca5a5" stroke-width="2"/>
+  <line x1="768" y1="191" x2="825" y2="191" stroke="#f97316" stroke-width="2.5"/>
+  <text x="835" y="195" fill="#fdba74" font-size="12" font-weight="700">+3.3V</text>
+  <text x="720" y="166" text-anchor="middle" fill="#fca5a5" font-size="11">Onboard Red LED (Active LOW)</text>
+
+  <!-- GPIO 14 External LED Circuit -->
+  <line x1="580" y1="276" x2="650" y2="276" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="650" y="264" width="65" height="24" rx="4" fill="#334155" stroke="#f59e0b"/>
+  <text x="682" y="280" text-anchor="middle" fill="#fde68a" font-size="11">220–330Ω</text>
+  <line x1="715" y1="276" x2="755" y2="276" stroke="#22c55e" stroke-width="2.5"/>
+  <polygon points="755,264 755,288 778,276" fill="#22c55e"/>
+  <line x1="778" y1="264" x2="778" y2="288" stroke="#86efac" stroke-width="2"/>
+  <line x1="778" y1="276" x2="825" y2="276" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="835" y="280" fill="#cbd5e1" font-size="12" font-weight="700">GND</text>
+  <text x="720" y="252" text-anchor="middle" fill="#86efac" font-size="11">External LED (Active HIGH)</text>
+
+  <!-- GPIO 13 Buzzer Circuit -->
+  <line x1="580" y1="356" x2="670" y2="356" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="670" y="338" width="110" height="36" rx="6" fill="#334155" stroke="#38bdf8"/>
+  <text x="725" y="355" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Active Buzzer</text>
+  <text x="725" y="369" text-anchor="middle" fill="#94a3b8" font-size="9">3.3V (&lt;12 mA)</text>
+  <line x1="780" y1="356" x2="825" y2="356" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="835" y="360" fill="#cbd5e1" font-size="12" font-weight="700">GND</text>
+
+  <!-- Footer -->
+  <rect x="40" y="445" width="880" height="65" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="60" y="472" fill="#38bdf8" font-size="13" font-weight="700">Brownout &amp; GPIO Protection:</text>
+  <text x="60" y="494" fill="#e2e8f0" font-size="12">Brownout detector remains ENABLED. 220Ω–330Ω resistor limits External LED current to ~4 mA. Buzzer must be &lt;12 mA or NPN-driven.</text>
+</svg>

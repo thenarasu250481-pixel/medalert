@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="620" fill="#0f172a"/>
+  <text x="480" y="36" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">AI Thinker ESP32-CAM Pinout &amp; MedAlert Safety Map</text>
+  <text x="480" y="58" text-anchor="middle" fill="#94a3b8" font-size="13">16-Pin Header Layout (Top View) — Boot-Strapping &amp; Brownout-Safe Pin Selection</text>
+
+  <!-- Board Body -->
+  <rect x="330" y="100" width="300" height="420" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <text x="480" y="135" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">AI Thinker ESP32-CAM</text>
+  <rect x="395" y="160" width="170" height="120" rx="8" fill="#334155" stroke="#94a3b8"/>
+  <text x="480" y="215" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">ESP-32S</text>
+  <text x="480" y="235" text-anchor="middle" fill="#94a3b8" font-size="11">Camera Unused</text>
+
+  <!-- Onboard GPIO 33 LED Indicator -->
+  <circle cx="430" cy="340" r="11" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+  <text x="450" y="338" fill="#fca5a5" font-size="12" font-weight="700">Onboard LED (GPIO 33)</text>
+  <text x="450" y="354" fill="#94a3b8" font-size="11">Active LOW (LOW = ON)</text>
+
+  <!-- Left Pins (8 pins) -->
+  <!-- 1: 5V -->
+  <circle cx="350" cy="175" r="8" fill="#ef4444"/>
+  <text x="368" y="179" fill="#fca5a5" font-size="12" font-weight="700">5V</text>
+  <rect x="40" y="161" width="275" height="28" rx="5" fill="#450a0a" stroke="#ef4444"/>
+  <text x="305" y="180" text-anchor="end" fill="#fecaca" font-size="12">5V Power In (From ESP32-CAM-MB USB)</text>
+
+  <!-- 2: GND -->
+  <circle cx="350" cy="215" r="8" fill="#64748b"/>
+  <text x="368" y="219" fill="#cbd5e1" font-size="12" font-weight="700">GND</text>
+  <rect x="40" y="201" width="275" height="28" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="305" y="220" text-anchor="end" fill="#e2e8f0" font-size="12">Common Ground</text>
+
+  <!-- 3: GPIO 12 -->
+  <circle cx="350" cy="255" r="8" fill="#f59e0b"/>
+  <text x="368" y="259" fill="#fde68a" font-size="12" font-weight="700">GPIO 12</text>
+  <rect x="40" y="241" width="275" height="28" rx="5" fill="#451a03" stroke="#f59e0b"/>
+  <text x="305" y="260" text-anchor="end" fill="#fde68a" font-size="12">AVOID: Boot-strapping (MTDI flash voltage)</text>
+
+  <!-- 4: GPIO 13 -->
+  <circle cx="350" cy="295" r="8" fill="#22c55e"/>
+  <text x="368" y="299" fill="#86efac" font-size="12" font-weight="700">GPIO 13</text>
+  <rect x="40" y="281" width="275" height="28" rx="5" fill="#052e16" stroke="#22c55e"/>
+  <text x="305" y="300" text-anchor="end" fill="#bbf7d0" font-size="12">Safe Spare GPIO (SD unused in MedAlert)</text>
+
+  <!-- 5: GPIO 15 -->
+  <circle cx="350" cy="335" r="8" fill="#f59e0b"/>
+  <text x="368" y="339" fill="#fde68a" font-size="12" font-weight="700">GPIO 15</text>
+  <rect x="40" y="321" width="275" height="28" rx="5" fill="#451a03" stroke="#f59e0b"/>
+  <text x="305" y="340" text-anchor="end" fill="#fde68a" font-size="12">AVOID: Boot-strapping (MTDO log pin)</text>
+
+  <!-- 6: GPIO 14 -->
+  <circle cx="350" cy="375" r="8" fill="#22c55e"/>
+  <text x="368" y="379" fill="#86efac" font-size="12" font-weight="700">GPIO 14</text>
+  <rect x="40" y="361" width="275" height="28" rx="5" fill="#052e16" stroke="#22c55e"/>
+  <text x="305" y="380" text-anchor="end" fill="#bbf7d0" font-size="12">Safe Spare GPIO (Optional future LED + 220Ω)</text>
+
+  <!-- 7: GPIO 2 -->
+  <circle cx="350" cy="415" r="8" fill="#f59e0b"/>
+  <text x="368" y="419" fill="#fde68a" font-size="12" font-weight="700">GPIO 2</text>
+  <rect x="40" y="401" width="275" height="28" rx="5" fill="#451a03" stroke="#f59e0b"/>
+  <text x="305" y="420" text-anchor="end" fill="#fde68a" font-size="12">AVOID: Boot-strapping (Must float/LOW)</text>
+
+  <!-- 8: GPIO 4 -->
+  <circle cx="350" cy="455" r="8" fill="#ef4444"/>
+  <text x="368" y="459" fill="#fca5a5" font-size="12" font-weight="700">GPIO 4</text>
+  <rect x="40" y="441" width="275" height="28" rx="5" fill="#450a0a" stroke="#ef4444"/>
+  <text x="305" y="460" text-anchor="end" fill="#fecaca" font-size="12">AVOID: High-current Flash LED (Brownout risk)</text>
+
+  <!-- Right Pins (8 pins) -->
+  <!-- 1: 3V3 -->
+  <circle cx="610" cy="175" r="8" fill="#f97316"/>
+  <text x="592" y="179" text-anchor="end" fill="#fdba74" font-size="12" font-weight="700">3V3</text>
+  <rect x="645" y="161" width="275" height="28" rx="5" fill="#431407" stroke="#f97316"/>
+  <text x="655" y="180" fill="#fed7aa" font-size="12">3.3V Regulated Out (Max ~100mA spare)</text>
+
+  <!-- 2: GPIO 16 -->
+  <circle cx="610" cy="215" r="8" fill="#64748b"/>
+  <text x="592" y="219" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="700">GPIO 16</text>
+  <rect x="645" y="201" width="275" height="28" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="655" y="220" fill="#cbd5e1" font-size="12">UART2 RX / PSRAM CS (Leave unused)</text>
+
+  <!-- 3: GPIO 0 -->
+  <circle cx="610" cy="255" r="8" fill="#f59e0b"/>
+  <text x="592" y="259" text-anchor="end" fill="#fde68a" font-size="12" font-weight="700">GPIO 0</text>
+  <rect x="645" y="241" width="275" height="28" rx="5" fill="#451a03" stroke="#f59e0b"/>
+  <text x="655" y="260" fill="#fde68a" font-size="12">BOOT Pin (Managed by ESP32-CAM-MB)</text>
+
+  <!-- 4: GND -->
+  <circle cx="610" cy="295" r="8" fill="#64748b"/>
+  <text x="592" y="299" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="700">GND</text>
+  <rect x="645" y="281" width="275" height="28" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="655" y="300" fill="#e2e8f0" font-size="12">Common Ground</text>
+
+  <!-- 5: VCC (3.3V/5V selectable) -->
+  <circle cx="610" cy="335" r="8" fill="#64748b"/>
+  <text x="592" y="339" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="700">VCC</text>
+  <rect x="645" y="321" width="275" height="28" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="655" y="340" fill="#cbd5e1" font-size="12">Power Out (Leave unconnected)</text>
+
+  <!-- 6: U0R / GPIO 3 -->
+  <circle cx="610" cy="375" r="8" fill="#38bdf8"/>
+  <text x="592" y="379" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">U0R (IO3)</text>
+  <rect x="645" y="361" width="275" height="28" rx="5" fill="#082f49" stroke="#38bdf8"/>
+  <text x="655" y="380" fill="#bae6fd" font-size="12">USB Serial RX (115200 baud via MB)</text>
+
+  <!-- 7: U0T / GPIO 1 -->
+  <circle cx="610" cy="415" r="8" fill="#38bdf8"/>
+  <text x="592" y="419" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">U0T (IO1)</text>
+  <rect x="645" y="401" width="275" height="28" rx="5" fill="#082f49" stroke="#38bdf8"/>
+  <text x="655" y="420" fill="#bae6fd" font-size="12">USB Serial TX (115200 baud via MB)</text>
+
+  <!-- 8: GND -->
+  <circle cx="610" cy="455" r="8" fill="#64748b"/>
+  <text x="592" y="459" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="700">GND</text>
+  <rect x="645" y="441" width="275" height="28" rx="5" fill="#1e293b" stroke="#64748b"/>
+  <text x="655" y="460" fill="#e2e8f0" font-size="12">Common Ground</text>
+
+  <!-- Legend -->
+  <rect x="40" y="540" width="880" height="58" rx="8" fill="#1e293b" stroke="#334155"/>
+  <circle cx="70" cy="569" r="7" fill="#38bdf8"/><text x="85" y="573" fill="#e2e8f0" font-size="12">Active UART</text>
+  <circle cx="200" cy="569" r="7" fill="#22c55e"/><text x="215" y="573" fill="#e2e8f0" font-size="12">Safe Spare GPIO</text>
+  <circle cx="360" cy="569" r="7" fill="#f59e0b"/><text x="375" y="573" fill="#e2e8f0" font-size="12">Boot-Strap (Avoid)</text>
+  <circle cx="540" cy="569" r="7" fill="#ef4444"/><text x="555" y="573" fill="#e2e8f0" font-size="12">Power / High-Current Flash (Avoid)</text>
+  <circle cx="790" cy="569" r="7" fill="#ef4444" stroke="#fecaca" stroke-width="2"/><text x="805" y="573" fill="#fca5a5" font-size="12">Onboard IO33 LED</text>
+</svg>
